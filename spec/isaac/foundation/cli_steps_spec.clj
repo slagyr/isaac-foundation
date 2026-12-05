@@ -2,6 +2,7 @@
   (:require
     [gherclj.core :as g]
     [isaac.foundation.cli-steps :as sut]
+    [isaac.foundation.main :as main]
     [speclj.core :refer :all]))
 
 (describe "foundation cli feature steps"
@@ -11,6 +12,22 @@
     (g/reset!)
     (it)
     (g/reset!))
+
+  (it "keeps background stdout selected after a foreground command"
+    (let [background (java.io.StringWriter.)]
+      (.write background "beacon-7: dark")
+      (g/assoc! :live-output-writer background)
+      (g/assoc! :output "foreground response")
+      (sut/stdout-contains "beacon-7: dark")
+      (sut/stdout-does-not-contain "foreground response")))
+
+  (it "returns the background CLI's exit code independently of foreground runs"
+    (with-redefs [main/run (fn [_] 7)]
+      (sut/isaac-run-background "version")
+      (let [running (g/get :background-cli-run)]
+        (should= 7 (deref running 5000 ::timeout))
+        (g/assoc! :exit-code 0)
+        (should= 7 (deref running 5000 ::timeout)))))
 
   (describe "stdout JSON contains"
 

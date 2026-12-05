@@ -18,7 +18,9 @@
     (let [calls (atom 0)]
       (with-redefs [loader/load-config-result
                     (fn [opts]
-                      (swap! calls inc)
+                      ;; Other asynchronous specs can resolve their own roots while this
+                      ;; global stub is installed; count only the CLI run under test.
+                      (when (= "/v1la" (:root opts)) (swap! calls inc))
                       {:config          {:root (:root opts)}
                        :errors          []
                        :missing-config? true

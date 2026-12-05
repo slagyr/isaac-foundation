@@ -371,7 +371,8 @@
       (future
         (let [run! (fn [run-opts]
                    (without-captured-ansi
-                     (binding [*out* output-writer
+                     (fn []
+                       (binding [*out* output-writer
                                *err* error-writer
                                root/*user-home* (or (g/get :user-home) root/*user-home*)]
                        (let [code ((apply-run-wrappers
@@ -379,7 +380,8 @@
                                         (binding [main/*extra-opts* run-opts]
                                           (main/run argv))
                                         (main/run argv))))]
-                         (g/assoc! :exit-code code)))))]
+                         (g/assoc! :exit-code code)
+                         code)))))]
         (if mem-fs
           (nexus/-with-nested-nexus {:fs mem-fs}
             (run! (assoc extra-opts :fs mem-fs)))
