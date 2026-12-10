@@ -186,6 +186,18 @@
 (defmacro debug [event & kvs]
   `(log* :debug ~event ~*file* ~(:line (meta &form)) ~@kvs))
 
+(defn error-text
+  "e's message, or \"class <name>\" when the message is nil (a bare NPE under
+   bb, a ConnectException wrapping UnresolvedAddressException)."
+  [^Throwable e]
+  (or (.getMessage e) (str (class e))))
+
+(defn site-ex-context
+  "Exception class for internal catch-site logs, without a raw message field."
+  [e & kvs]
+  (merge {:ex-class (.getName (class e))}
+         (normalize-context kvs)))
+
 (defn ex-context
   "Build a context map from an exception merged with additional kvs.
    kvs can be a single map or key-value pairs."

@@ -75,7 +75,8 @@
       (log/info :component/stopped :component (name id) :module (name module-id))
       (catch Throwable t
         (log/error :component/stop-failed
-                   :component (name id)
-                   :module  (name module-id)
-                   :error   (.getMessage t)))))
+                   (log/site-ex-context t
+                                        :component (name id)
+                                        :module    (name module-id)
+                                        :error     (log/error-text t))))))
   (reset! started* []))

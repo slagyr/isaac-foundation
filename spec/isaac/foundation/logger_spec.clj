@@ -256,4 +256,18 @@
 
   ;; endregion ^^^^^ Memory Output ^^^^^
 
+  (describe "error-text"
+
+    (it "is the message when there is one"
+      (should= "refused" (sut/error-text (java.net.ConnectException. "refused"))))
+
+    (it "is the class when the message is nil"
+      (should= "class java.lang.NullPointerException" (sut/error-text (NullPointerException.)))))
+
+  (describe "site-ex-context"
+
+    (it "names the exception by its full class name, like isaac-agent's :ex-class"
+      (should= {:ex-class "java.net.ConnectException" :module "m"}
+               (sut/site-ex-context (java.net.ConnectException.) :module "m"))))
+
   )

@@ -92,7 +92,8 @@
       (try
         (supervise-component! entry now)
         (catch Throwable t
-          (log/error :component/supervise-failed :component (name id) :error (.getMessage t)))))))
+          (log/error :component/supervise-failed
+                     (log/site-ex-context t :component (name id) :error (log/error-text t))))))))
 
 (defonce ^:private supervisor* (atom nil))
 
@@ -115,7 +116,8 @@
                           (try
                             (supervise-once! (components-fn) (Instant/now))
                             (catch Throwable t
-                              (log/error :component/supervisor-loop-error :error (.getMessage t))))
+                              (log/error :component/supervisor-loop-error
+                                         (log/site-ex-context t :error (log/error-text t)))))
                           (try (Thread/sleep (long poll-ms))
                                (catch InterruptedException _ nil))))
                       "isaac-component-supervisor")]

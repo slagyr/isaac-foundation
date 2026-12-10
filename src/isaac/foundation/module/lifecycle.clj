@@ -124,9 +124,10 @@
                                 :bootstrap bootstrap}
                                e)]
             (log/error :module/activation-failed
-                       :bootstrap (some-> bootstrap str)
-                       :error  (.getMessage e)
-                       :module (coords/id-str id))
+                       (log/site-ex-context e
+                                       :bootstrap (some-> bootstrap str)
+                                       :error  (log/error-text e)
+                                       :module (coords/id-str id)))
             (throw error)))))))
 
 (defn lifecycle-error
@@ -237,8 +238,7 @@
       (log/info :module/unloaded :module (coords/id-str id))
       (catch Exception e
         (log/error :module/unload-failed
-                   :error  (.getMessage e)
-                   :module (coords/id-str id))))))
+                   (log/site-ex-context e :module (coords/id-str id) :error (log/error-text e)))))))
 
 (defn- unload-module-ids! [ids]
   (when (seq ids)

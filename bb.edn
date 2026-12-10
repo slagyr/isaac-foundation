@@ -27,11 +27,11 @@
   pins          {:doc  "Check sibling git pins against the configured module registry"
                  :task (shell "libexec/isaac" "modules" "pins")}
 
-  spec          {:doc  "Run speclj specs (60s timeout; default target: spec/; pass file/dir to narrow)"
+  spec          {:doc  "Run speclj specs (300s timeout; default target: spec/; pass file/dir to narrow)"
                  :requires ([bb.test-tasks :as tests])
                  :task     (apply tests/run-spec! *command-line-args*)}
 
-  ci            {:doc  "Run all spec + non-wip features (60s timeout)"
+  ci            {:doc  "Run all spec + non-wip features (300s timeout)"
                  :requires ([bb.test-tasks :as tests])
                  :task     (do (run 'config-bypass-lint)
                                (run 'lint-cli-host)
@@ -51,11 +51,11 @@
                       :requires ([isaac.foundation.config-bypass-lint :as lint])
                       :task     (apply lint/lint! (or (seq *command-line-args*) ["src"]))}
 
-  jvm-spec      {:doc  "Run speclj via clj -M:test:spec (60s timeout)"
+  jvm-spec      {:doc  "Run speclj via clj -M:test:spec (300s timeout)"
                  :requires ([bb.test-tasks :as tests])
                  :task     (apply tests/run-jvm-spec! *command-line-args*)}
 
-  jvm-features  {:doc  "Run gherclj via clj -M:test:features (60s timeout)"
+  jvm-features  {:doc  "Run gherclj via clj -M:test:features (300s timeout)"
                  :requires ([bb.test-tasks :as tests])
                  :task     (apply tests/run-jvm-features! *command-line-args*)}
 
@@ -71,11 +71,11 @@
                  :requires ([dry4clj.core :as dry4clj])
                  :task     (apply dry4clj/-main *command-line-args*)}
 
-  features      {:doc  "Run gherclj feature specs (60s timeout; default: excludes @slow and @wip)"
+  features      {:doc  "Run gherclj feature specs (300s timeout; default: excludes @slow and @wip)"
                  :requires ([bb.test-tasks :as tests])
                  :task     (apply tests/run-features! *command-line-args*)}
 
-  features-slow {:doc  "Run only @slow gherclj feature specs (60s timeout; excludes @wip)"
+  features-slow {:doc  "Run only @slow gherclj feature specs (300s timeout; excludes @wip)"
                  :requires ([bb.test-tasks :as tests])
                  :task     (apply tests/run-features-slow! *command-line-args*)}
 

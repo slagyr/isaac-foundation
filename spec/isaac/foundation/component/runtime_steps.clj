@@ -5,7 +5,7 @@
     [isaac.foundation.component.fixture.alpha]
     [isaac.foundation.component.fixture.bravo]
     [isaac.foundation.component.fixture.events :as fixture-events]
-    [isaac.foundation.component.fixture.widget]
+    [isaac.foundation.component.fixture.widget :as widget]
     [isaac.foundation.component.registry :as component-registry]
     [isaac.foundation.component.runtime :as component-runtime]
     [isaac.foundation.config.api :as config-api]
@@ -42,6 +42,7 @@
    (reset-component-state! nil))
   ([_root]
    (fixture-events/clear!)
+   (widget/reset!)
    (reset! component-registry/*registry* (component-registry/fresh-registry))
    (component-runtime/reset-state!)))
 

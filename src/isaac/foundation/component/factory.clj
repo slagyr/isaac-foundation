@@ -31,9 +31,10 @@
                           nil
                           (catch Throwable t
                             (log/error :module/activation-failed
-                                       :error  (.getMessage t)
-                                       :component (name component-key)
-                                       :module (name module-id))
+                                       (log/site-ex-context t
+                                                       :error  (log/error-text t)
+                                                       :component (name component-key)
+                                                       :module (name module-id)))
                             :failed))))]
       (when (or (= :failed activated) (= :failed required))
         :failed))))

@@ -88,8 +88,7 @@
                              (symbol? factory) (try (requiring-resolve factory)
                                                     (catch Throwable e
                                                       (log/warn :config.component/factory-unresolved
-                                                                :factory factory
-                                                                :error (.getMessage e))
+                                                                (log/site-ex-context e :factory factory :error (log/error-text e)))
                                                       nil))
                              :else nil)]
           :when factory-fn]

@@ -5,6 +5,10 @@
     [isaac.foundation.schema.lexicon :as lexicon]
     [speclj.core :refer :all]))
 
+(def ^:private section-spec {:type   :map
+                             :schema {:power  {:type :int :default 42}
+                                      :keeper {:type :string :required true}}})
+
 (describe "config schema-base"
 
   (describe "->id"
@@ -51,20 +55,16 @@
     ;; so nested :default values fill — the fix conform-berth-slices applies
     ;; when `(get-in config path)` is nil, same shape apron would compose for
     ;; a berth like isaac-http's :http.
-    (let [section-spec {:type   :map
-                        :schema {:power  {:type :int :default 42}
-                                 :keeper {:type :string :required true}}}]
+    (it "fills nested defaults for a wholly absent section"
+      (should= {:power 42} (sut/conform-absent-section section-spec)))
 
-      (it "fills nested defaults for a wholly absent section"
-        (should= {:power 42} (sut/conform-absent-section section-spec)))
+    (it "drops a required field's error instead of reporting or leaking it"
+      (let [filled (sut/conform-absent-section section-spec)]
+        (should-not-contain :keeper filled)
+        (should= false (boolean (some cs/field-error? (vals filled))))))
 
-      (it "drops a required field's error instead of reporting or leaking it"
-        (let [filled (sut/conform-absent-section section-spec)]
-          (should-not-contain :keeper filled)
-          (should-be false (boolean (some cs/field-error? (vals filled))))))
+    (it "returns nil when the section contributes no defaults"
+      (should-be-nil (sut/conform-absent-section {:type :map :schema {:name {:type :string}}})))
 
-      (it "returns nil when the section contributes no defaults"
-        (should-be-nil (sut/conform-absent-section {:type :map :schema {:name {:type :string}}})))
-
-      (it "returns nil for a non-map section (nothing to recurse into)"
-        (should-be-nil (sut/conform-absent-section {:type :int :default 1}))))))
+    (it "returns nil for a non-map section (nothing to recurse into)"
+      (should-be-nil (sut/conform-absent-section {:type :int :default 1})))))

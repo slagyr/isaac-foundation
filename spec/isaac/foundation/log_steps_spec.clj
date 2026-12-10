@@ -34,11 +34,19 @@
       (log/set-output! :memory)
       (log/clear-entries!)
       (log/warn :dispatch/refused :session "s1")
-      (g/assoc! :turn-future (future (Thread/sleep 300)))
-      (let [started (System/nanoTime)]
-        (sut/log-entries-match {:headers ["level" "event" "session"]
-                                :rows    [["warn" ":dispatch/refused" "s1"]]})
-        (should (< (/ (- (System/nanoTime) started) 1000000.0) 100)))
+      (let [unrelated (promise)
+            original-deref deref]
+        (g/assoc! :turn-future unrelated)
+        (with-redefs [clojure.core/deref (fn
+                                           ([x] (if (identical? x unrelated)
+                                                  (throw (ex-info "awaited unrelated turn" {}))
+                                                  (original-deref x)))
+                                           ([x timeout default]
+                                            (if (identical? x unrelated)
+                                              (throw (ex-info "awaited unrelated turn" {}))
+                                              (original-deref x timeout default))))]
+          (sut/log-entries-match {:headers ["level" "event" "session"]
+                                  :rows    [["warn" ":dispatch/refused" "s1"]]})))
       (finally
         (log/clear-entries!)
         (log/set-output! :file))))
@@ -50,11 +58,22 @@
       (log/info :server/boot-phase :phase :start)
       (g/assoc! :turn-future (future :done))
       @(g/get :turn-future)
-      (future
-        (Thread/sleep 50)
-        (log/info :lifecycle/started :path "comms.bert" :impl "telly"))
-      (sut/log-entries-match {:headers ["level" "event" "path" "impl"]
-                              :rows    [[":info" ":lifecycle/started" "comms.bert" "telly"]]})
+      (let [poll-started (promise)
+            original-get-entries log/get-entries
+            reads (atom 0)
+            worker (future
+                     (when (deref poll-started 2000 nil)
+                       (log/info :lifecycle/started :path "comms.bert" :impl "telly")))]
+        (try
+          (with-redefs [log/get-entries (fn []
+                                          (when (= 2 (swap! reads inc))
+                                            (deliver poll-started true))
+                                          (original-get-entries))]
+            (sut/log-entries-match {:headers ["level" "event" "path" "impl"]
+                                    :rows    [[":info" ":lifecycle/started" "comms.bert" "telly"]]}))
+          (finally
+            (deliver poll-started true)
+            (future-cancel worker))))
       (finally
         (log/clear-entries!)
         (log/set-output! :file)))))

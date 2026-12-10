@@ -160,12 +160,14 @@
                         ;; the whole berth pass. Log the activation
                         ;; failure (mirrors activate!'s legacy error
                         ;; channel) and collect a structured error row.
-                        (log/error :module/activation-failed
-                                   :module (when consumer-id (coords/id-str consumer-id))
-                                   :berth  (str berth-id)
-                                   :error  (.getMessage t))
-                        {:key   (str "module-index[\"" (coords/id-str consumer-id) "\"].berths[" berth-id "]")
-                         :value (.getMessage t)})))
+                        (let [error (log/error-text t)]
+                          (log/error :module/activation-failed
+                                     (log/site-ex-context t
+                                                     :module (when consumer-id (coords/id-str consumer-id))
+                                                     :berth  (str berth-id)
+                                                     :error  error))
+                          {:key   (str "module-index[\"" (coords/id-str consumer-id) "\"].berths[" berth-id "]")
+                           :value error}))))
                   (berth-contribution-entries berth-schema contribution)))
               ranked)))
         [{:key   (str "module-index.berths[" berth-id "].factory")

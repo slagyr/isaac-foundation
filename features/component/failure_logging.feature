@@ -8,7 +8,6 @@ Feature: Internal failures log the full exception class
   Background:
     Given an Isaac root at "target/test-state"
 
-  @wip
   Scenario: a component whose stop throws with no message logs its class
     Given the widget test component module is registered
     And the widget component throws a message-less IllegalStateException when it stops
@@ -21,7 +20,6 @@ Feature: Internal failures log the full exception class
       | level  | event                  | component | ex-class                      | error-message |
       | :error | :component/stop-failed | widget    | java.lang.IllegalStateException |               |
 
-  @wip
   Scenario: a module whose activation throws with no message logs its class
     Given a module whose activation throws a message-less IllegalStateException
     And config:

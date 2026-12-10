@@ -4,6 +4,7 @@
     [isaac.foundation.config.loader :as loader]
     [isaac.foundation.fs :as fs]
     [isaac.foundation.main :as main]
+    [isaac.foundation.module.lifecycle :as lifecycle]
     [isaac.foundation.nexus :as nexus]
     [speclj.core :refer :all]))
 
@@ -12,7 +13,10 @@
   (around [example]
     (binding [*out* (java.io.StringWriter.)]
       (nexus/-with-nexus {:fs (fs/mem-fs)}
-        (example))))
+        ;; Keep module on-load hooks from probing ambient configuration while
+        ;; this spec measures only the CLI config resolution path.
+        (with-redefs [lifecycle/reconcile-modules! (fn [_] :loaded)]
+          (example)))))
 
   (it "run invokes load-config-result once for --version"
     (let [calls (atom 0)]

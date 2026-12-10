@@ -69,7 +69,7 @@
           (ensure-dynamic-classloader!)
           (clj-add-libs deps-map))
         (catch Exception e
-          (log/warn :module/add-libs-failed :deps deps-map :error (.getMessage e))))
+          (log/warn :module/add-libs-failed (log/site-ex-context e :deps deps-map :error (log/error-text e)))))
 
       :else
       (log/warn :module/no-add-deps-mechanism :deps deps-map))))
