@@ -2,7 +2,8 @@
 
 <img align="left" width="200" src="https://raw.githubusercontent.com/slagyr/isaac-foundation/main/isaac-foundation.png" alt="isaac-foundation" style="margin-right: 20px; margin-bottom: 10px;">
 
-The seed of the Isaac platform: the CLI dispatcher, config management, module loader, and the
+[Isaac](https://github.com/slagyr/isaac) is a modular AI assistant. **Start here.** This is the
+seed of the platform: the CLI dispatcher, config management, module loader, and the
 berth extension machinery — and not much else. Everything else (the server,
 sessions, LLM dispatch, tools, comms) is a module that plugs in.
 
@@ -16,18 +17,56 @@ sessions, LLM dispatch, tools, comms) is a module that plugs in.
 
 <br clear="left">
 
-Install the foundation, then grow it by adding modules to your config:
+## Install
+
+With Homebrew:
 
 ```sh
-isaac init
-# then add modules to <root>/config/isaac.edn:
-#   {:modules {:isaac.http {:git/url "..." :git/sha "..."}}}
+brew install slagyr/tap/isaac
 ```
 
-The foundation ships exactly one command (`init`) and built-in berths
-(`:isaac/cli`, `:isaac.config/schema`, `:isaac.config/check`). Modules declare
+Add `--HEAD` for the latest unreleased `main` instead of the latest tag.
+
+Or run it from a source checkout, which needs Java 21+ and
+[Babashka](https://babashka.org/):
+
+```sh
+git clone https://github.com/slagyr/isaac-foundation.git
+cd isaac-foundation
+bb isaac --help
+```
+
+## Quick start
+
+1. Scaffold a configuration in `~/.isaac`:
+
+   ```sh
+   isaac init
+   ```
+
+2. Add modules. Start with `isaac.agent` (crews, sessions, models and tools) and
+   `isaac.http` (the HTTP host):
+
+   ```sh
+   isaac modules install isaac.agent isaac.http
+   ```
+
+3. Configure a crew, a provider and any comms in `~/.isaac/config/`, then run
+   `isaac prompt "..."` for a single turn or `isaac server` for the long-lived
+   process. `isaac help` lists every command your modules add.
+
+## Modules
+
+`isaac modules available` lists the modules you can install by name. The list
+comes from the [module index](https://github.com/slagyr/isaac/blob/main/modules.edn),
+and each module's own README explains its setup.
+
+The foundation ships only the commands it needs to configure itself, and built-in
+berths (`:isaac/cli`, `:isaac.config/schema`, `:isaac.config/check`). Modules declare
 their own berths and contribute to others' via `isaac-manifest.edn` — the
-platform uses the same extension API that third-party modules do.
+platform uses the same extension API that third-party modules do. Add your own by
+publishing a repository with a manifest and declaring it under `:modules` in your
+config.
 
 ## What's here
 
