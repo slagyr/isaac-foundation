@@ -47,8 +47,8 @@ from the registry **by SHA**, so releasing one is:
    or one repo pinned at two shas in one `deps.edn`. A coherent set that is
    merely behind the fleet is a note, never a failure — it prints which repos
    are behind and the set to move to.
-3. Bump that module's `:git/sha` (→ the new commit) in the registry
-   `modules.edn`.
+3. Bump that module's `:git/sha` (→ the new commit) in the registry, `modules.edn`
+   in [slagyr/isaac](https://github.com/slagyr/isaac).
 4. A git tag (`vX.Y.Z`) is optional — nothing resolves it (the registry is
    SHA-based); tag deliberate releases as a human-readable marker if you like.
 
