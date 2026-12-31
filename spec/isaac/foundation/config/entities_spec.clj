@@ -25,6 +25,29 @@
     [isaac.foundation.module.discovery :as discovery]
     [speclj.core :refer :all]))
 
+(describe "directory entries under a fixed configuration map"
+  (it "keeps inline siblings when a nested field comes from a directory"
+    (let [fields {:speed {:type :int} :note {:type :string}}
+          schema {:schema {:defaults {:type :map :schema {:vessel {:type :map :schema fields}}}}}
+          inline {:defaults {:vessel {:speed 4}}}
+          result (entities/finalize-entity-load schema {:config inline :root inline}
+                                                :defaults "vessel" "defaults/vessel/" {:note "Windward"} [])]
+      (should= {:speed 4 :note "Windward"} (get-in result [:config :defaults :vessel]))
+      (should (empty? (:errors result)))))
+
+  (it "uses the declared field schema and keyword instead of treating the field as an entity id"
+    (let [notes-spec {:type :map :key-spec {:type :keyword} :value-spec {:type :string}}
+          vessel     {:type :map :schema {:notes notes-spec}}
+          schema     {:type :map :schema {:defaults {:type :map :schema {:vessel vessel}}}}
+          notes      {:notes {:shift "Keep watch."}}
+          load-field #(entities/finalize-entity-load schema % :defaults "vessel" "defaults/vessel/" notes [])
+          result     (load-field {})]
+      (should= {:vessel notes} (get-in result [:config :defaults]))
+      (should= {:vessel notes} (get-in result [:raw :defaults]))
+      (should (empty? (:warnings result)))
+      (should (empty? (:errors result)))
+      (should-contain "defined in both" (-> (load-field (assoc result :root (:raw result))) :errors first :value)))))
+
 (defn- with-config-slot [f]
   (nexus/-with-nexus {:config (atom nil)}
     (f)))

@@ -223,12 +223,26 @@
 
         {:data raw-data :error nil :extra-errors []}))))
 
-(defn- finalize-entity-load-with-schema [entity-schema result kind id relative data extra-errors]
-  (let [root-entry   (or (get-in (:root result) [kind id])
-                         (get-in (:root result) [kind (keyword id)]))
-        warns       (warnings/collect-unknown-key-warnings [] (name kind) id data entity-schema)
-        entity      (lexicon/conform (runtime-schema entity-schema) data)
-        explicit-id (:id entity)
+(defn- fixed-map-field [root-schema kind id]
+  (let [field (get-in (or root-schema (cached-root-schema)) [:schema kind :schema (keyword id)])]
+    (when (= :map (:type field)) field)))
+
+(defn- finalize-entity-load-with-schema [root-schema result kind id relative data extra-errors]
+  ;; A fixed map such as defaults has keyword fields. Entity tables use string IDs.
+  (let [field-spec  (fixed-map-field root-schema kind id)
+        entry-key   (if field-spec (keyword id) id)
+        entry-spec  (or field-spec (if root-schema (schema-for root-schema kind) (schema-for kind)))
+        inline      (or (get-in (:root result) [kind id])
+                        (get-in (:root result) [kind (keyword id)]))
+        ;; Distinct fields can live inline and under a directory. Named entities
+        ;; and standalone files still own their whole entry.
+        siblings?   (and field-spec (str/ends-with? relative "/") (map? inline)
+                         (not-any? #(contains? inline %) (keys data)))
+        root-entry  (when-not siblings? inline)
+        data        (if siblings? (merge inline data) data)
+        warns       (warnings/collect-unknown-key-warnings [] (name kind) id data entry-spec)
+        entity      (lexicon/conform (runtime-schema entry-spec) data)
+        explicit-id (when-not field-spec (:id entity))
         result      (-> result
                         (update :warnings into warns)
                         (update :errors into extra-errors))
@@ -238,7 +252,7 @@
         result      (if (and explicit-id (not= explicit-id id))
                       (parse/assoc-error result (str (name kind) "." id ".id") (str "must match filename (got \"" explicit-id "\")"))
                       result)
-        result      (if (and (get-in (:config result) [kind id])
+        result      (if (and (get-in (:config result) [kind entry-key])
                              root-entry)
                       (parse/assoc-error result (str (name kind) "." id) (str "defined in both isaac.edn and " relative))
                       result)]
@@ -246,15 +260,15 @@
             (cs/error? entity))
       (update result :sources conj (parse/source-path relative))
       (-> result
-          (assoc-in [:config kind id] (dissoc entity :id))
-          (assoc-in [:raw kind id] (dissoc data :id))
+          (assoc-in [:config kind entry-key] (if field-spec entity (dissoc entity :id)))
+          (assoc-in [:raw kind entry-key] (if field-spec data (dissoc data :id)))
           (update :sources conj (parse/source-path relative))))))
 
 (defn finalize-entity-load
   ([result kind id relative data extra-errors]
-   (finalize-entity-load-with-schema (schema-for kind) result kind id relative data extra-errors))
+   (finalize-entity-load-with-schema nil result kind id relative data extra-errors))
   ([root-schema result kind id relative data extra-errors]
-   (finalize-entity-load-with-schema (schema-for root-schema kind) result kind id relative data extra-errors)))
+   (finalize-entity-load-with-schema root-schema result kind id relative data extra-errors)))
 
 (defn load-entity-file
   ([result root kind entry substitute-env? raw-parse-errors?]
