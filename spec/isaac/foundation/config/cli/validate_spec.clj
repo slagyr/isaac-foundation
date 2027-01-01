@@ -18,6 +18,9 @@
     (fs/mkdirs fs* (fs/parent path))
     (fs/spit   fs* path (pr-str data))))
 
+(defn warn-on-request [{:keys [config]}]
+  [{:key "navigation" :value (str "Check " (:course config))}])
+
 (describe "CLI Config validate"
 
   (config-marigold/with-manifest)
@@ -25,6 +28,17 @@
   #_{:clj-kondo/ignore [:unresolved-symbol]}
   (around [example]
     (support/with-cli-env example))
+
+  (it "runs optional module advice on explicit validation even for a preloaded result"
+    (let [index {:chart {:manifest {:isaac.config/check
+                                    {:course {:fn 'clojure.core/identity
+                                              :validate-warnings 'isaac.foundation.config.cli.validate-spec/warn-on-request}}}}}
+          config {:module-index index :course "north"}
+          opts {:config config :load-result {:config config :errors [] :warnings []}}]
+      (should= 0 (sut/run opts ["validate" "--edn"]))
+      (should-contain "Check north" (str *out*))
+      (should= 0 (sut/run opts ["validate"]))
+      (should-contain "Check north" (str *err*))))
 
   (it "fails clearly when no config exists"
     (should= 1 (sut/run {:root test-root} ["validate"]))

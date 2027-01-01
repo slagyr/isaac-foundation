@@ -82,7 +82,10 @@
                                                  :value-spec {:type   :map
                                                               :schema {:fn {:type        :symbol
                                                                             :validations [:present?]
-                                                                            :description "Symbol resolving to (fn [ctx] {:errors [] :warnings []})."}}}}}
+                                                                            :description "Symbol resolving to (fn [ctx] {:errors [] :warnings []})."}
+                                                                       :validate-warnings
+                                                                       {:type :symbol
+                                                                        :description "Optional function of the loaded result returning warning rows only for explicit config validate."}}}}}
 
              :isaac/setup
              {:description "A module's setup: a fn of the current config that proposes config writes (plus optional hints — plain lines for what config can't do) applied through the same validated, atomic write path `isaac config set` uses. A path that already has a value is never overwritten. Runs on `modules install` / `modules upgrade`, or by hand via `isaac modules setup <id>`. No contribution means the module has no setup."

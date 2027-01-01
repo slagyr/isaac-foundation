@@ -614,3 +614,12 @@ line.
   with no name shows every stream currently registered.
 - **An unknown stream name.** `isaac logs <typo>` reports the name as
   unknown and lists what is available, rather than failing silently.
+
+### Explicit validation advice
+
+A module's `:isaac.config/check` descriptor can include an optional
+`:validate-warnings` symbol alongside its normal `:fn`. The function takes
+the already loaded result, including `:config`, and returns a sequence of
+warning maps with `:key` and `:value`. Only `isaac config validate` calls it,
+including for stdin and overlays. Keep checks read-only. Ordinary loading
+and configuration mutations continue to use the normal check function.

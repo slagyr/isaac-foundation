@@ -4,6 +4,7 @@
     [clojure.edn :as edn]
     [clojure.string :as str]
     [isaac.foundation.cli.host :as host]
+    [isaac.foundation.config.check-compose :as checks]
     [isaac.foundation.config.cli.common :as common]
     [isaac.foundation.config.cli.inspect :as inspect]
     [isaac.foundation.config.loader :as loader]
@@ -33,8 +34,9 @@
 (defn- validation-record [{:keys [errors warnings]}]
   {:ok (empty? errors) :warnings warnings :errors errors})
 
-(defn- report-validation! [{:keys [errors warnings]} options]
-  (let [{:keys [edn json]} options]
+(defn- report-validation! [{:keys [errors warnings] :as result} options]
+  (let [{:keys [edn json]} options
+        warnings (into (vec warnings) (checks/explicit-warnings result))]
     (if (or edn json)
       (do (inspect/print-structured! edn json (validation-record {:errors errors :warnings warnings}))
           (if (seq errors) 1 0))

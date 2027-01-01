@@ -43,6 +43,13 @@
       (throw (ex-info (str "config-check :fn must resolve to a function: " resolved)
                       {:fn resolved :type :config-check/invalid-fn :value value})))))
 
+(defn explicit-warnings
+  "Run advisory checks against the already loaded snapshot only at CLI validation time."
+  [result]
+  (let [entries (contribution-entries (get-in result [:config :module-index]))]
+    (vec (mapcat (fn [sym] ((resolve-check-fn {:fn sym}) result))
+                 (keep #(get-in % [:descriptor :validate-warnings]) entries)))))
+
 (defn- merge-contributions [module-index]
   (reduce
     (fn [{:keys [checks owners]} entry]
