@@ -20,13 +20,7 @@
          org.clojure/tools.reader            {:mvn/version "1.4.2"}}
 
  :tasks
- {:init (do
-           (System/setProperty "clojure.gitlibs.dir" (.getCanonicalPath (java.io.File. "target/gitlibs")))
-           ;; When bb has just resolved changed dependencies, gitlibs has already
-           ;; read its settings, without the property above: have it read them again.
-           (require 'clojure.tools.gitlibs.config)
-           (alter-var-root (resolve 'clojure.tools.gitlibs.config/CONFIG)
-                           (constantly (delay ((resolve 'clojure.tools.gitlibs.config/init-config))))))
+ {:init (System/setProperty "clojure.gitlibs.dir" (.getCanonicalPath (java.io.File. "target/gitlibs")))
   isaac         {:doc  "Isaac CLI"
                  :task (apply (requiring-resolve 'isaac.foundation.main/-main) *command-line-args*)}
 
@@ -78,8 +72,15 @@
                  :task     (apply dry4clj/-main *command-line-args*)}
 
   features      {:doc  "Run gherclj feature specs (300s timeout; default: excludes @slow and @wip)"
-                 :requires ([bb.test-tasks :as tests])
-                 :task     (apply tests/run-features! *command-line-args*)}
+                 :requires ([bb.test-tasks :as tests]
+                            [clojure.tools.gitlibs.config])
+                 :task     (do
+                             ;; When bb has just resolved changed dependencies, gitlibs has
+                             ;; already read its settings, without the property :init sets:
+                             ;; have it read them again.
+                             (alter-var-root (resolve 'clojure.tools.gitlibs.config/CONFIG)
+                                             (constantly (delay ((resolve 'clojure.tools.gitlibs.config/init-config)))))
+                             (apply tests/run-features! *command-line-args*))}
 
   features-slow {:doc  "Run only @slow gherclj feature specs (300s timeout; excludes @wip)"
                  :requires ([bb.test-tasks :as tests])
