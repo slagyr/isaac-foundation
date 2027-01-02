@@ -12,8 +12,8 @@ Feature: isaac modules upgrade — refresh installed modules to registry coords
   # @slow isolates it in its own process, per CI's "Slow features" job.
   @slow
   Scenario: A stale registry-sourced module is rewritten to the latest coord
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:module-registry "registry.edn"
        :modules {:stale {:git/url "https://github.com/slagyr/isaac-http.git"
@@ -33,8 +33,8 @@ Feature: isaac modules upgrade — refresh installed modules to registry coords
       | modules.stale | {:git/url "https://github.com/slagyr/isaac-http.git" :git/sha "817a5242b3c85bdcadbc4225c5d75f8fafc64c18"} |
 
   Scenario: Local and non-registry modules are left untouched
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:module-registry "registry.edn"
        :modules {:local  {:local/root "modules/local"}

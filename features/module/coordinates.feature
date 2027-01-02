@@ -11,7 +11,7 @@ Feature: Module coordinates
   directory.
 
   Scenario: Modules declared with :local/root coordinates resolve at boot
-    Given an empty Isaac root at "/tmp/isaac"
+    Given an empty Isaac root at "target/isaac"
     And the isaac file "isaac.edn" exists with:
       """
       {:modules {:marigold.cli.greeter {:local/root "modules/marigold.cli.greeter"}}}
@@ -22,7 +22,7 @@ Feature: Module coordinates
       | /module-index/marigold.cli.greeter/manifest/id | marigold.cli.greeter |
 
   Scenario: Hard error when a :local/root coordinate path is missing
-    Given an empty Isaac root at "/tmp/isaac"
+    Given an empty Isaac root at "target/isaac"
     And the isaac file "isaac.edn" exists with:
       """
       {:modules {:isaac.comm.ghost {:local/root "modules/isaac.comm.ghost"}}}
@@ -33,7 +33,7 @@ Feature: Module coordinates
       | modules["isaac.comm.ghost"]   | local/root path does not resolve |
 
   Scenario: Module with manifest at src/ (not resources/) is discoverable via :local/root dot
-    Given an empty Isaac root at "/tmp/isaac"
+    Given an empty Isaac root at "target/isaac"
     And the effective working directory is "modules/marigold.comm.noop"
     And the isaac file "isaac.edn" exists with:
       """
@@ -45,7 +45,7 @@ Feature: Module coordinates
       | /module-index/marigold.comm.noop/manifest/id | marigold.comm.noop |
 
   Scenario: Legacy vector :modules shape produces a migration error
-    Given an empty Isaac root at "/tmp/isaac"
+    Given an empty Isaac root at "target/isaac"
     And the isaac file "isaac.edn" exists with:
       """
       {:modules [isaac.comm.telly]}

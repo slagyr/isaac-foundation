@@ -14,7 +14,7 @@ Feature: isaac launcher — exactly one version of any module (92p3)
 
   @slow
   Scenario: A module's transitive foundation never shadows the seed
-    Given Isaac root "/tmp/isaac" contains config:
+    Given Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.needs-fdn {:local/root "modules/marigold.needs-fdn"}}}
       """
@@ -24,8 +24,8 @@ Feature: isaac launcher — exactly one version of any module (92p3)
 
   @slow
   Scenario: A module required at two versions loads as exactly one
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app.conflict  {:local/root "modules/marigold.app.conflict"}
                  :marigold.app2.conflict {:local/root "modules/marigold.app2.conflict"}}}
@@ -45,7 +45,7 @@ Feature: isaac launcher — exactly one version of any module (92p3)
     And the exit code is 0
 
   Scenario: A module that is both installed and required appears once
-    Given Isaac root "/tmp/isaac" contains config:
+    Given Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app         {:local/root "modules/marigold.app"}
                  :marigold.cli.greeter {:local/root "modules/marigold.cli.greeter"}}}

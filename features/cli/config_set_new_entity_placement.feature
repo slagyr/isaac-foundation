@@ -6,7 +6,7 @@ Feature: config set places a new entry by preference, an existing one where it l
   (isaac-cvri's "siblings are all files" rule is removed.)
 
   Background:
-    Given an empty Isaac root at "/tmp/lshz-roster"
+    Given an empty Isaac root at "target/lshz-roster"
     And the isaac file "/tmp/modules/marigold.lshz.roster/resources/isaac-manifest.edn" exists with:
       """
       {:id      :marigold.lshz.roster

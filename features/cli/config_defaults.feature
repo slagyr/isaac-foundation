@@ -30,7 +30,7 @@ Feature: schema-declared defaults and required fields (isaac-dnib)
   fixture with the repo's builtin one.
 
   Background:
-    Given an empty Isaac root at "/tmp/dflt"
+    Given an empty Isaac root at "target/dflt"
     And the isaac file "/tmp/modules/marigold.dflt.beacon/deps.edn" exists with:
       """
       {:paths ["resources" "src"]}

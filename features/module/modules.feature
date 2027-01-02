@@ -11,8 +11,8 @@ Feature: isaac modules — compose the assistant via config
   :modules, so config stays self-contained.
 
   Scenario: Available lists the registry catalog
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:module-registry "registry.edn"}
       """
@@ -30,8 +30,8 @@ Feature: isaac modules — compose the assistant via config
     And the exit code is 0
 
   Scenario: install adds every named module
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:module-registry "registry.edn"}
       """
@@ -50,8 +50,8 @@ Feature: isaac modules — compose the assistant via config
       | modules.beta  | {:local/root "modules/beta"}  |
 
   Scenario: a list with an unknown module writes nothing (all-or-nothing)
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {} :module-registry "registry.edn"}
       """
@@ -67,8 +67,8 @@ Feature: isaac modules — compose the assistant via config
       | modules | {}    |
 
   Scenario: Install resolves the name and writes the coordinate to config
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:module-registry "registry.edn"}
       """
@@ -87,8 +87,8 @@ Feature: isaac modules — compose the assistant via config
       | modules.0.status | :ok                                          |
 
   Scenario: Remove deletes a module from config
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:greeter {:local/root "modules/marigold.cli.greeter"}}}
       """
@@ -100,8 +100,8 @@ Feature: isaac modules — compose the assistant via config
       | modules | {}    |
 
   Scenario: Installing an unknown module errors and leaves config untouched
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {} :module-registry "registry.edn"}
       """
@@ -117,8 +117,8 @@ Feature: isaac modules — compose the assistant via config
       | modules | {}    |
 
   Scenario: A registry fetch failure aborts without touching config
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {} :module-registry "registry.edn"}
       """

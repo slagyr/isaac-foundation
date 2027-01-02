@@ -14,7 +14,7 @@ Feature: config set resolves ${VAR} refs from <root>/.env when validating a stag
   fs, so the staged load resolves ${VAR} the same way the live load did.
 
   Background:
-    Given an empty Isaac root at "/tmp/p4oj"
+    Given an empty Isaac root at "target/p4oj"
     And the isaac file "/tmp/modules/marigold.p4oj.discord/resources/isaac-manifest.edn" exists with:
       """
       {:id      :marigold.p4oj.discord

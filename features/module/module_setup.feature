@@ -34,8 +34,8 @@ Feature: Module setup
     And the isaac file "config/isaac.edn" does not contain "defaults"
 
   Scenario: installing a module runs its setup and prints each write
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:module-registry "registry.edn"}
       """
@@ -58,8 +58,8 @@ Feature: Module setup
       | marigold.chimes   | 3     |
 
   Scenario: setup never overwrites a value that is already set
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules  {:marigold.setup {:local/root "modules/marigold.setup"}}
        :marigold {:greeting "hello"}}
@@ -77,8 +77,8 @@ Feature: Module setup
       | marigold.chimes   | 3     |
 
   Scenario: rerunning setup on a configured root changes nothing
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules  {:marigold.setup {:local/root "modules/marigold.setup"}}
        :marigold {:greeting "ahoy" :chimes 3}}
@@ -88,8 +88,8 @@ Feature: Module setup
     And the stdout contains "marigold.setup is already set up"
 
   Scenario: --dry-run prints the writes without making them
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.setup {:local/root "modules/marigold.setup"}}}
       """
@@ -103,8 +103,8 @@ Feature: Module setup
     And the isaac file "config/isaac.edn" does not contain "ahoy"
 
   Scenario: a module without a setup says so
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:greeter {:local/root "modules/marigold.cli.greeter"}}}
       """

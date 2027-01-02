@@ -9,7 +9,7 @@ Feature: The CLI never prints structured log entries by default (isaac-89q1)
   explicitly opts in with --log-level or --log-file.
 
   Background:
-    Given an empty Isaac root at "/tmp/isaac-89q1"
+    Given an empty Isaac root at "target/isaac-89q1"
     And the isaac file "isaac.edn" exists with:
       """
       {:bogus-top-level-key 1}

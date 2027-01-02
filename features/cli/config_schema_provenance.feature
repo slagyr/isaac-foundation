@@ -35,7 +35,7 @@ Feature: Config schema renders manifest-contributed fields with a provenance pre
   not special-casing a single contributor.
 
   Background:
-    Given an empty Isaac root at "/tmp/601n-provenance"
+    Given an empty Isaac root at "target/601n-provenance"
     And the isaac file "/tmp/modules/marigold.601n.bridge/deps.edn" exists with:
       """
       {:paths ["resources" "src"]}

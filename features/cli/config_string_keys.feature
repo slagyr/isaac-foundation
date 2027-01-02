@@ -10,7 +10,7 @@ Feature: string-keyed tables keep one entry per key (isaac-4eay)
   string keys and an int :berth per mooring. Ids are unique to this feature.
 
   Background:
-    Given an empty Isaac root at "/tmp/strkey"
+    Given an empty Isaac root at "target/strkey"
     And the isaac file "/tmp/modules/marigold.strkey.harbor/deps.edn" exists with:
       """
       {:paths ["resources" "src"]}

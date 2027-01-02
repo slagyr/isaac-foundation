@@ -9,8 +9,8 @@ Feature: isaac modules list — transitive discovery for git coordinates (90df)
 
   @slow
   Scenario: a git-coord module surfaces transitive modules with REQUIRED BY
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:isaac.comm.acp {:git/url "https://github.com/slagyr/isaac-acp.git"
                                   :git/sha "738fe6b67806b41b59a951e06f1a7e5d8b9823a1"}}}
@@ -28,8 +28,8 @@ Feature: isaac modules list — transitive discovery for git coordinates (90df)
 
   @slow
   Scenario: git-coord version conflicts surface in separate conflict and drift tables
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app.conflict  {:git/url "https://github.com/slagyr/isaac-foundation.git"
                                           :git/sha "305c337a69427cebbd2ae5471ac6684f0ae321a5"

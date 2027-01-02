@@ -13,8 +13,8 @@ Feature: isaac modules — transitive module dependencies (deps.edn-native)
 
   @slow
   Scenario: A dependency module's contributions activate transitively
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app {:local/root "modules/marigold.app"}}}
       """
@@ -24,8 +24,8 @@ Feature: isaac modules — transitive module dependencies (deps.edn-native)
     And the exit code is 0
 
   Scenario: A plain library dependency is not treated as a module
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app {:local/root "modules/marigold.app"}}}
       """
@@ -40,8 +40,8 @@ Feature: isaac modules — transitive module dependencies (deps.edn-native)
     And the exit code is 0
 
   Scenario: list --edn reports provenance — implied modules carry :required-by
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app {:local/root "modules/marigold.app"}}}
       """
@@ -57,8 +57,8 @@ Feature: isaac modules — transitive module dependencies (deps.edn-native)
     And the exit code is 0
 
   Scenario: A module required by several installed modules lists all requirers
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app  {:local/root "modules/marigold.app"}
                  :marigold.app2 {:local/root "modules/marigold.app2"}}}
@@ -72,8 +72,8 @@ Feature: isaac modules — transitive module dependencies (deps.edn-native)
     And the exit code is 0
 
   Scenario: The list table renders a REQUIRED BY column
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app {:local/root "modules/marigold.app"}}}
       """

@@ -5,7 +5,7 @@ Feature: isaac modules list
   the default output is a colorized table.
 
   Scenario: Bare isaac modules defaults to list
-    Given an empty Isaac root at "/tmp/isaac"
+    Given an empty Isaac root at "target/isaac"
     And the isaac file "isaac.edn" exists with:
       """
       {:modules {:marigold.bridge {:local/root "modules/marigold.bridge"}}}
@@ -20,7 +20,7 @@ Feature: isaac modules list
     And the exit code is 0
 
   Scenario: List table shows human-readable id and coordinate
-    Given an empty Isaac root at "/tmp/isaac"
+    Given an empty Isaac root at "target/isaac"
     And the isaac file "isaac.edn" exists with:
       """
       {:modules {:marigold.bridge {:local/root "modules/marigold.bridge"}}}
@@ -33,7 +33,7 @@ Feature: isaac modules list
     And the exit code is 0
 
   Scenario: A configured module is listed with its source
-    Given an empty Isaac root at "/tmp/isaac"
+    Given an empty Isaac root at "target/isaac"
     And the isaac file "isaac.edn" exists with:
       """
       {:modules {:marigold.bridge {:local/root "modules/marigold.bridge"}}}
@@ -48,7 +48,7 @@ Feature: isaac modules list
     And the exit code is 0
 
   Scenario: A malformed module entry is flagged, not crashed
-    Given an empty Isaac root at "/tmp/isaac"
+    Given an empty Isaac root at "target/isaac"
     And the isaac file "isaac.edn" exists with:
       """
       {:modules {:marigold.broken "not-a-coordinate"}}
@@ -66,7 +66,7 @@ Feature: isaac modules list
   # in-process `isaac is run with` cannot. Fixture marigold.cli.greeter already exists.
   @slow
   Scenario: A configured module is loaded and contributes its command
-    Given an empty Isaac root at "/tmp/greeter"
+    Given an empty Isaac root at "target/greeter"
     And the isaac file "isaac.edn" exists with:
       """
       {:modules {:marigold.cli.greeter {:local/root "modules/marigold.cli.greeter"}}}

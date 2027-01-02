@@ -17,8 +17,8 @@ Feature: isaac modules deps — emit JVM launch deps/classpath from config
   #   marigold.util         — plain code, NO manifest (a library, not a module)
 
   Scenario: --edn emits a -Sdeps map with seed-authoritative exclusions
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app {:local/root "modules/marigold.app"}}}
       """
@@ -38,8 +38,8 @@ Feature: isaac modules deps — emit JVM launch deps/classpath from config
   # source AND its libraries, and a source path outside the project — which
   # the CLI warns is deprecated on every launch — never appears.
   Scenario: --edn names foundation as a local dependency
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {}}
       """
@@ -49,8 +49,8 @@ Feature: isaac modules deps — emit JVM launch deps/classpath from config
     And the exit code is 0
 
   Scenario: --edn is the default when no flag is given
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app {:local/root "modules/marigold.app"}}}
       """
@@ -59,8 +59,8 @@ Feature: isaac modules deps — emit JVM launch deps/classpath from config
     And the exit code is 0
 
   Scenario: --classpath errors clearly when the clojure CLI is absent
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app {:local/root "modules/marigold.app"}}}
       """
@@ -70,8 +70,8 @@ Feature: isaac modules deps — emit JVM launch deps/classpath from config
     And the exit code is 1
 
   Scenario: --edn and --classpath together is an error
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app {:local/root "modules/marigold.app"}}}
       """
@@ -81,8 +81,8 @@ Feature: isaac modules deps — emit JVM launch deps/classpath from config
 
   @slow
   Scenario: --classpath emits a launchable classpath resolved by clojure
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app {:local/root "modules/marigold.app"}}}
       """
@@ -94,8 +94,8 @@ Feature: isaac modules deps — emit JVM launch deps/classpath from config
 
   @slow
   Scenario: the emitted --edn deps boot isaac on the JVM
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app {:local/root "modules/marigold.app"}}}
       """
@@ -110,8 +110,8 @@ Feature: isaac modules deps — emit JVM launch deps/classpath from config
   # foundation — so: no checkout underfoot, no modules to lean on.
   @slow
   Scenario: the emitted --edn deps boot isaac from the Isaac root
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {}}
       """

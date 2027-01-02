@@ -5,8 +5,8 @@ Feature: isaac modules show <name> — full detail for one module
 
   @slow
   Scenario: show prints the full coordinate
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:isaac.comm.acp {:git/url "https://github.com/slagyr/isaac-acp.git"
                                   :git/sha "738fe6b67806b41b59a951e06f1a7e5d8b9823a1"}}}
@@ -18,8 +18,8 @@ Feature: isaac modules show <name> — full detail for one module
 
   @slow
   Scenario: show --edn emits the structured detail
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:isaac.comm.acp {:git/url "https://github.com/slagyr/isaac-acp.git"
                                   :git/sha "738fe6b67806b41b59a951e06f1a7e5d8b9823a1"}}}
@@ -33,7 +33,7 @@ Feature: isaac modules show <name> — full detail for one module
     And the exit code is 0
 
   Scenario: show of an unknown module errors
-    Given an empty Isaac root at "/tmp/isaac"
+    Given an empty Isaac root at "target/isaac"
     And the isaac file "isaac.edn" exists with:
       """
       {:modules {:marigold.bridge {:local/root "modules/marigold.bridge"}}}

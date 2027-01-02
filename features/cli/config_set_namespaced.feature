@@ -19,7 +19,7 @@ Feature: config set keeps namespaced-keyword path segments whole (isaac-cgxa)
   and :helm/outer to it.
 
   Background:
-    Given an empty Isaac root at "/tmp/cgxa"
+    Given an empty Isaac root at "target/cgxa"
     And the isaac file "/tmp/modules/marigold.cgxa.bridge/deps.edn" exists with:
       """
       {:paths ["resources" "src"]}

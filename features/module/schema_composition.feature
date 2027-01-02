@@ -14,7 +14,7 @@ Feature: Module schema composition
   via the marigold.comm.parlor and marigold.providers.fizz fixtures.
 
   Scenario: Module :extra-schema adds slot config keys for its impl
-    Given an empty Isaac root at "/tmp/isaac-sc"
+    Given an empty Isaac root at "target/isaac-sc"
     And the chartroom fixture modules are available
     And the isaac file "isaac.edn" exists with:
       """
@@ -27,7 +27,7 @@ Feature: Module schema composition
       | signals.bert.loft | rooftop |
 
   Scenario: Extended slot fields conform — values coerce to declared types
-    Given an empty Isaac root at "/tmp/isaac-sc"
+    Given an empty Isaac root at "target/isaac-sc"
     And the chartroom fixture modules are available
     And the isaac file "isaac.edn" exists with:
       """
@@ -40,7 +40,7 @@ Feature: Module schema composition
       | signals.bert.loft | "42"  |
 
   Scenario: Without the module declared, extended keys are unknown
-    Given an empty Isaac root at "/tmp/isaac-sc"
+    Given an empty Isaac root at "target/isaac-sc"
     And the chartroom fixture modules are available
     And the isaac file "isaac.edn" exists with:
       """
@@ -52,7 +52,7 @@ Feature: Module schema composition
       | signals[:bert].loft | unknown key |
 
   Scenario: Manifest field marked [:present-when? :kind X] errors when omitted
-    Given an empty Isaac root at "/tmp/isaac-sc"
+    Given an empty Isaac root at "target/isaac-sc"
     And the chartroom fixture modules are available
     And the isaac file "isaac.edn" exists with:
       """
@@ -65,7 +65,7 @@ Feature: Module schema composition
       | signals[:bert].loft | is required |
 
   Scenario: Manifest [:one-of? ...] rejects values outside the enum
-    Given an empty Isaac root at "/tmp/isaac-sc"
+    Given an empty Isaac root at "target/isaac-sc"
     And the chartroom fixture modules are available
     And the isaac file "isaac.edn" exists with:
       """
@@ -78,7 +78,7 @@ Feature: Module schema composition
       | signals[:bert].mood | must be one of |
 
   Scenario: Manifest [:one-of? ...] accepts values inside the enum
-    Given an empty Isaac root at "/tmp/isaac-sc"
+    Given an empty Isaac root at "target/isaac-sc"
     And the chartroom fixture modules are available
     And the isaac file "isaac.edn" exists with:
       """
@@ -91,7 +91,7 @@ Feature: Module schema composition
       | signals.bert.mood | happy |
 
   Scenario: Manifest schema validation applies to foundry-template fields
-    Given an empty Isaac root at "/tmp/isaac-sc"
+    Given an empty Isaac root at "target/isaac-sc"
     And the chartroom fixture modules are available
     And the isaac file "isaac.edn" exists with:
       """

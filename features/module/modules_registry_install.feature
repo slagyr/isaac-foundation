@@ -13,8 +13,8 @@ Feature: Registry module install composes classpath
   # features" job (bb features-slow).
   @slow
   Scenario: Install isaac.http then run isaac --version
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:module-registry "registry.edn"}
       """

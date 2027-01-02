@@ -8,8 +8,8 @@ Feature: isaac modules list — warn on module version conflicts (yi82)
   # 1.0.0), marigold.app2.conflict (pulls 9.9.9); 1.0.0 deterministically chosen.
 
   Scenario: list renders the warning table for newer-than-chosen requests only
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app.conflict  {:local/root "modules/marigold.app.conflict"}
                  :marigold.app2.conflict {:local/root "modules/marigold.app2.conflict"}}}
@@ -24,8 +24,8 @@ Feature: isaac modules list — warn on module version conflicts (yi82)
     And the exit code is 0
 
   Scenario: list renders the drift table for older-than-chosen requests only
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.shared       {:local/root "modules/marigold.shared.v999"}
                  :marigold.app.conflict {:local/root "modules/marigold.app.conflict"}}}
@@ -40,8 +40,8 @@ Feature: isaac modules list — warn on module version conflicts (yi82)
     And the exit code is 0
 
   Scenario: list --edn reports the conflict bucket for newer-than-chosen requests
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app.conflict  {:local/root "modules/marigold.app.conflict"}
                  :marigold.app2.conflict {:local/root "modules/marigold.app2.conflict"}}}
@@ -56,8 +56,8 @@ Feature: isaac modules list — warn on module version conflicts (yi82)
     And the exit code is 0
 
   Scenario: list --edn reports the drift bucket for older-than-chosen requests
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.shared       {:local/root "modules/marigold.shared.v999"}
                  :marigold.app.conflict {:local/root "modules/marigold.app.conflict"}}}
@@ -72,8 +72,8 @@ Feature: isaac modules list — warn on module version conflicts (yi82)
     And the exit code is 0
 
   Scenario: isaac.http divergence surfaces in the conflict bucket when a requester is newer than loaded
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app.server.conflict  {:local/root "modules/marigold.app.server.conflict"}
                  :marigold.app2.server.conflict {:local/root "modules/marigold.app2.server.conflict"}}}
@@ -87,8 +87,8 @@ Feature: isaac modules list — warn on module version conflicts (yi82)
     And the exit code is 0
 
   Scenario: No conflict produces no conflicts table
-    Given an empty Isaac root at "/tmp/isaac"
-    And Isaac root "/tmp/isaac" contains config:
+    Given an empty Isaac root at "target/isaac"
+    And Isaac root "target/isaac" contains config:
       """
       {:modules {:marigold.app {:local/root "modules/marigold.app"}}}
       """

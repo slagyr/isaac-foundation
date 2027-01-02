@@ -18,7 +18,7 @@ Feature: config set/unset refuse a key the composed schema does not declare (isa
   `:type` / `:crew` fields.
 
   Background:
-    Given an empty Isaac root at "/tmp/a5dx"
+    Given an empty Isaac root at "target/a5dx"
     And the isaac file "/tmp/modules/marigold.cgxa.bridge/deps.edn" exists with:
       """
       {:paths ["resources" "src"]}

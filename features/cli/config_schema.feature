@@ -46,7 +46,7 @@ Feature: isaac config schema is generic — no module names it another module's 
   exclusion).
 
   Background:
-    Given an empty Isaac root at "/tmp/cnfs"
+    Given an empty Isaac root at "target/cnfs"
     And the isaac file "/tmp/modules/marigold.cnfs.bridge/deps.edn" exists with:
       """
       {:paths ["resources" "src"]}

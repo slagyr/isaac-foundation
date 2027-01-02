@@ -20,7 +20,7 @@ Feature: config schema, config validate, and config set agree on which keys are 
   instantiates it.
 
   Background:
-    Given an empty Isaac root at "/tmp/n140-beacons"
+    Given an empty Isaac root at "target/n140-beacons"
     And the isaac file "/tmp/modules/marigold.n140.beacons/resources/isaac-manifest.edn" exists with:
       """
       {:id      :marigold.n140.beacons
