@@ -26,9 +26,8 @@
             <config-path>]`. nil ⇒ skip the config-side merge."}
   *config* nil)
 
-;; Cap on listing accepted ids in the failure message — keep small lists
-;; informative without flooding the error when a berth has many
-;; contributions. Picked low; tune later if needed.
+;; Cap on listing accepted ids in the failure message, so a berth with many
+;; contributions doesn't flood the error.
 (def ^:private accepted-ids-list-cap 5)
 
 (defn- berth-decl [module-index berth-id]
@@ -89,6 +88,14 @@
   [msg]
   (throw (ex-info msg {:message msg})))
 
+(defn- not-accepted-message
+  "Starts the same however many ids there are, so one more contribution to a
+   berth never changes how the failure reads (isaac-ad59)."
+  [berth-id accepted]
+  (let [more (- (count accepted) accepted-ids-list-cap)]
+    (cond-> (str "must be one of " (vec (take accepted-ids-list-cap accepted)))
+      (pos? more) (str " or " more " more registered to " berth-id))))
+
 (defn registered-in?
   "Validation factory: pass when `value` is a contribution id registered
    to `berth-id`. Manifest contributions are always read from
@@ -125,11 +132,8 @@
                           (contains? accepted (->id value))
                           true
 
-                          (<= (count accepted) accepted-ids-list-cap)
-                          (fail! (str "must be one of " (vec (sort accepted))))
-
                           :else
-                          (fail! (str "must be a registered contribution to " berth-id))))))
+                          (fail! (not-accepted-message berth-id (sort accepted)))))))
                   true))
     :message  (str "must be a registered contribution to " berth-id)
     :known    (fn []

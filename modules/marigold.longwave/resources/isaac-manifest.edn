@@ -7,7 +7,8 @@
   {:extra-schema {:helm/freq {:type        :string
                               :message     "must be present"
                               :validations [:present?]}}}
-  :relay-station {}}
+  :relay-station {}
+  :lightship     {}}
  :marigold.bridge/signal-route [{:method  :get
                                   :path    "/longwave/ping"
                                   :handler marigold.longwave/ping-handler}]

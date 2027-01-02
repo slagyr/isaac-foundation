@@ -112,6 +112,39 @@ Feature: Config composition — entity-dir mechanics are foundation's own (isaac
     And the stdout contains "OK"
     And the exit code is 0
 
+  Scenario: unknown keys nested inside an entity are reported too
+    Given the isaac file "vessels-module/resources/isaac-manifest.edn" exists with:
+      """
+      {:id      :marigold.mxgn.vessels
+       :version "0.1.0"
+       :isaac.config/schema
+       {:vessels {:entity-dir          "vessels"
+                  :merge-root-entity? true
+                  :schema              {:name       "vessel table"
+                                       :type       :map
+                                       :key-spec   {:type :string}
+                                       :value-spec {:name   :vessel
+                                                   :type   :map
+                                                   :schema {:captain {:type :string}
+                                                           :rigging {:type   :map
+                                                                     :schema {:masts {:type :int}}}}}}}}}
+      """
+    And the isaac file "config/isaac.edn" exists with:
+      """
+      {:modules {:marigold.mxgn.vessels {:local/root "target/test-mxgn-composition/vessels-module"}}
+       :vessels {:helm-station {:rigging {:masts 2 :sials 7}}}}
+      """
+    And the isaac file "config/vessels/wavecrest.edn" exists with:
+      """
+      {:captain "Cordelia" :rigging {:mats 3}}
+      """
+    When isaac is run with "config validate"
+    Then the stderr contains "vessels.wavecrest.rigging.mats - unknown key"
+    And the stderr contains "vessels.helm-station.rigging.sials - unknown key"
+    And the stderr does not contain "rigging.masts"
+    And the stdout contains "OK"
+    And the exit code is 0
+
   Scenario: composes vessels from isaac.edn and vessels/*.edn additively
     Given the isaac file "config/isaac.edn" exists with:
       """

@@ -34,6 +34,30 @@ Feature: Config-berth node lifecycle (generic — no comm machinery)
       | last-event       | :changed |
       | slice.helm/freq  | 122.0    |
 
+  Scenario: A node made Reconfigurable with extend, after startup, receives its lifecycle calls
+    Given the isaac file "isaac.edn" exists with:
+      """
+      {:modules {:marigold.bridge   {:local/root "modules/marigold.bridge"}
+                 :marigold.longwave {:local/root "modules/marigold.longwave"}}
+       :relays  {:beacon {:type :lightship :helm/freq "121.5"}}}
+      """
+    When the config is loaded
+    Then the nexus node at [:relays :beacon] has state:
+      | path            | value    |
+      | last-event      | :started |
+      | slice.helm/freq | 121.5    |
+    Given the isaac file "isaac.edn" exists with:
+      """
+      {:modules {:marigold.bridge   {:local/root "modules/marigold.bridge"}
+                 :marigold.longwave {:local/root "modules/marigold.longwave"}}
+       :relays  {:beacon {:type :lightship :helm/freq "122.0"}}}
+      """
+    When the config is reloaded
+    Then the nexus node at [:relays :beacon] has state:
+      | path            | value    |
+      | last-event      | :changed |
+      | slice.helm/freq | 122.0    |
+
   Scenario: A plain node is recreated when its slice changes
     Given the isaac file "isaac.edn" exists with:
       """

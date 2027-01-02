@@ -30,6 +30,18 @@
 (defmethod bridge.comm/create-comm-node! :relay-station [_path _slice]
   (->RelayStation (atom {})))
 
+;; The same opt-in made with `extend`, after the engine has loaded.
+(defrecord Lightship [state*])
+
+(extend Lightship
+  reconfigurable/Reconfigurable
+  {:on-load           (fn [this slice] (reset! (:state* this) {:slice slice :last-event :started}))
+   :on-config-change! (fn [this _old new] (reset! (:state* this) {:slice new :last-event :changed}))
+   :on-unload         (fn [this _old] (reset! (:state* this) {:slice nil :last-event :stopped}))})
+
+(defmethod bridge.comm/create-comm-node! :lightship [_path _slice]
+  (->Lightship (atom {})))
+
 (defn ping-handler [_request]
   {:status 200
    :body   "pong"})

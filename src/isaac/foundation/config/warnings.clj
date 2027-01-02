@@ -18,19 +18,24 @@
     (str (namespace key) "/" (name key))
     (name key)))
 
-(defn collect-unknown-key-warnings [warnings kind id entity entity-schema]
+(declare slot-walk)
+
+(defn collect-unknown-key-warnings
+  "Unknown-key warnings for one entity: keys its schema doesn't know, and
+   keys inside its known fields that theirs don't (isaac-60lm)."
+  [warnings kind id entity entity-schema]
   ;; A non-map entity (e.g. a vector where the schema expects a map) can't have
   ;; unknown keys — leave it for schema conform to report as a type error rather
   ;; than crashing on (keys ...).
   (if-not (map? entity)
     warnings
     (let [entity-fields (schema-base/schema-fields entity-schema)]
-      (reduce (fn [acc key]
-                (if (contains? entity-fields key)
-                  acc
-                  (conj acc (parse/warning (str kind "." id "." (key-name key)) "unknown key"))))
-              warnings
-              (keys entity)))))
+      (reduce-kv (fn [acc key value]
+                   (if-let [[_ field-spec] (find entity-fields key)]
+                     (into acc (slot-walk [(str kind "." id) key] field-spec value))
+                     (conj acc (parse/warning (str kind "." id "." (key-name key)) "unknown key"))))
+                 warnings
+                 entity))))
 
 (defn top-level-warnings
   ([data] (top-level-warnings (schema-compose/cached-root-schema) data))

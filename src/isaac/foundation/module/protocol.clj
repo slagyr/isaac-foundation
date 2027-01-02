@@ -6,11 +6,13 @@
   (on-load [this])
   (on-unload [this]))
 
-(defn- missing-hook-implementation? [hook error]
+(defn- missing-hook-implementation?
+  "A defrecord that leaves a hook out throws AbstractMethodError. Its wording
+   differs between babashka and JVM versions, but always names the method."
+  [hook error]
   (or (and (instance? AbstractMethodError error)
-           (re-matches (re-pattern (str "Method .*\\." (str/replace (name hook) "-" "_")
-                                        "\\(\\)Ljava/lang/Object; is abstract"))
-                       (.getMessage error)))
+           (str/includes? (str (.getMessage error))
+                          (str (str/replace (name hook) "-" "_") "()")))
       (and (instance? IllegalArgumentException error)
            (re-matches (re-pattern (str "No implementation of method: :" (name hook)
                                         " of protocol: #'isaac\\.foundation\\.module\\.protocol/Module found for(?:: | class: ).*"))

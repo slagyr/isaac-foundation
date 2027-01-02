@@ -12,6 +12,14 @@
       (should= "crew.main.extra" (:key (first ws)))
       (should= "unknown key" (:value (first ws)))))
 
+  (it "collect-unknown-key-warnings looks inside an entity's known fields"
+    (let [spec {:schema {:model      {:type :string}
+                         :compaction {:type :map :schema {:threshold {:type :double}}}}}]
+      (should= [{:key "models.harbor.compaction.max-request-tokens" :value "unknown key"}]
+               (sut/collect-unknown-key-warnings [] "models" "harbor"
+                                                 {:model "m" :compaction {:threshold 0.5 :max-request-tokens 1}}
+                                                 spec))))
+
   (it "ignores non-map entities"
     (should= [] (sut/collect-unknown-key-warnings [] "crew" "main" ["not-a-map"] {:schema {}})))
 

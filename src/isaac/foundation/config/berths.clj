@@ -297,7 +297,7 @@
         node      (binding [registered-in/*module-index* module-index]
                     (factory node-path conformed))]
     (when (some? node)
-      (when (satisfies? Reconfigurable node)
+      (when (reconfigurable/reconfigurable? node)
         (reconfigurable/on-load node conformed))
       (nexus/register! node-path node)
       (maybe-register-node! module-index node-path node)
@@ -306,7 +306,7 @@
 
 (defn- remove-node! [module-index node-path old-slice]
   (when-let [existing (nexus/get-in node-path)]
-    (when (satisfies? Reconfigurable existing)
+    (when (reconfigurable/reconfigurable? existing)
       (reconfigurable/on-unload existing old-slice))
     (maybe-deregister-node! module-index node-path)
     (nexus/deregister! node-path)
@@ -322,7 +322,7 @@
       (do (remove-node! module-index node-path old-slice)
           (create-node! module-index node-path node-spec new-slice))
 
-      (satisfies? Reconfigurable existing)
+      (reconfigurable/reconfigurable? existing)
       (do (reconfigurable/on-config-change! existing old-slice new-slice)
           (log/info :lifecycle/changed :path (dotted node-path) :impl (node-impl node-path new-slice)))
 

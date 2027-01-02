@@ -55,7 +55,7 @@
         ;; Sorted for stability.
         (should= "must be one of [\"longwave\" \"skybeam\"]" msg))))
 
-  (it "omits the list and names the berth when the set is large"
+  (it "lists the first five, counts the rest and names the berth when the set is large"
     (let [many (into {} (for [n (range 10)]
                           [(keyword (str "consumer-" n))
                            {(keyword (str "impl-" n)) {}}]))]
@@ -63,7 +63,8 @@
                                                 :marigold.bridge/comm
                                                 many)]
         (let [msg (error-message-of :marigold.bridge/comm :nope)]
-          (should= "must be a registered contribution to :marigold.bridge/comm" msg)))))
+          (should= (str "must be one of [\"impl-0\" \"impl-1\" \"impl-2\" \"impl-3\" \"impl-4\"]"
+                        " or 5 more registered to :marigold.bridge/comm") msg)))))
 
   (it "fails with 'no registered impls' when the berth is declared but empty"
     (binding [sut/*module-index* {:marigold.bridge
