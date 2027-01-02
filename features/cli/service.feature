@@ -170,6 +170,24 @@ Feature: isaac service — macOS LaunchAgent management
     Then launchctl was called with "bootstrap"
     And the exit code is 0
 
+  Scenario Outline: service <action> --help only explains the command
+    When isaac is run with "service <action> --help"
+    Then the stdout contains "Usage: isaac service <action>"
+    And the exit code is 0
+
+    Examples:
+      | action    |
+      | uninstall |
+      | start     |
+      | stop      |
+      | restart   |
+      | status    |
+
+  Scenario: an option the action doesn't know is refused
+    When isaac is run with "service restart --now"
+    Then the stderr contains "Unknown option"
+    And the exit code is 1
+
   Scenario: isaac service --help lists subcommands
     When isaac is run with "service --help"
     Then the stdout matches:

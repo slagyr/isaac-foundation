@@ -25,6 +25,9 @@
     :default "bb"]
    ["-h" "--help" "Show help"]])
 
+(def ^:private no-options
+  [["-h" "--help" "Show help"]])
+
 (def ^:private logs-options
   [["-f" "--follow" "Follow log output (tail -f)"]
    ["-h" "--help" "Show help"]])
@@ -186,13 +189,31 @@
           (:content result) (do (print (:content result)) 0)
           :else             (do (binding [*out* *err*] (println "log file not found")) 1))))))
 
+(defn- no-arguments
+  "Wraps an action that takes no arguments: help only prints, and anything
+   unexpected is refused, so neither ever reaches the service manager."
+  [subcmd run]
+  (fn [mgr opts]
+    (let [raw-args (or (:_raw-args opts) [])
+          {:keys [options errors arguments]} (tools-cli/parse-opts raw-args no-options)
+          problems (concat errors (map #(str "Unexpected argument: " %) arguments))]
+      (cond
+        (:help options)
+        (print-subcommand-help (str "Usage: isaac service " subcmd) no-options raw-args)
+
+        (seq problems)
+        (do (binding [*out* *err*] (run! println problems)) 1)
+
+        :else
+        (run mgr opts)))))
+
 (def subcommands
   [{:name "install" :summary "Install Isaac as a background service" :run run-install}
-   {:name "uninstall" :summary "Remove the Isaac background service" :run run-uninstall}
-   {:name "start" :summary "Start the Isaac service" :run run-start}
-   {:name "stop" :summary "Stop the Isaac service" :run run-stop}
-   {:name "restart" :summary "Restart the Isaac service" :run run-restart}
-   {:name "status" :summary "Show the Isaac service status" :run run-status}
+   {:name "uninstall" :summary "Remove the Isaac background service" :run (no-arguments "uninstall" run-uninstall)}
+   {:name "start" :summary "Start the Isaac service" :run (no-arguments "start" run-start)}
+   {:name "stop" :summary "Stop the Isaac service" :run (no-arguments "stop" run-stop)}
+   {:name "restart" :summary "Restart the Isaac service" :run (no-arguments "restart" run-restart)}
+   {:name "status" :summary "Show the Isaac service status" :run (no-arguments "status" run-status)}
    {:name "logs" :summary "Tail Isaac service logs" :run run-logs}])
 
 (def ^:private subcommands-by-name

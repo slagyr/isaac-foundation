@@ -144,6 +144,22 @@
             (should= 0 (:exit result))
             (should (some #(and (= "tail" (first %)) (= "-f" (second %))) @calls))))))
 
+    (it "never touches the service for help, an unknown option or a stray argument"
+      (let [calls (atom [])]
+        (binding [shell/*sh* (fn [& args]
+                               (swap! calls conj (vec args))
+                               {:exit 0 :out "" :err ""})]
+          (doseq [action ["uninstall" "start" "stop" "restart" "status"]]
+            (doseq [flag ["--help" "-h" "now --help"]]
+              (let [result (run (str "service " action " " flag))]
+                (should= 0 (:exit result))
+                (should-contain (str "Usage: isaac service " action) (:out result))))
+            (should= {:exit 1 :out "" :err "Unknown option: \"--now\"\n"}
+                     (run (str "service " action " --now")))
+            (should= {:exit 1 :out "" :err "Unexpected argument: now\n"}
+                     (run (str "service " action " now")))))
+        (should= [] @calls)))
+
     (it "install --help lists install options"
       (let [result (run "service install --help")]
         (should= 0 (:exit result))

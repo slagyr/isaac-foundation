@@ -1,5 +1,5 @@
 {:id        :isaac.foundation
- :version   "0.1.32"
+ :version   "0.1.33"
  :factory   isaac.foundation.module/create-module
  :handbook  "isaac/foundation/handbook.md"
 
