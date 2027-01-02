@@ -12,7 +12,7 @@
 
   :test     {:extra-paths ["spec" "spec-support/src"]
              :extra-deps  {speclj/speclj                       {:mvn/version "3.13.0"}
-                           io.github.slagyr/gherclj            {:git/tag "v1.7.1" :git/sha "7a99c46"}
+                           io.github.slagyr/gherclj            {:git/tag "v1.5.1" :git/sha "b7e4124"}
                            marigold.cli.greeter/marigold.cli.greeter {:local/root "modules/marigold.cli.greeter"}
                            marigold.cli.where/marigold.cli.where {:local/root "modules/marigold.cli.where"}
                            marigold.bridge/marigold.bridge     {:local/root "modules/marigold.bridge"}

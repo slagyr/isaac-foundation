@@ -17,7 +17,7 @@
 ;;                 :git/sha "<this-sha>"
 ;;                 :deps/root "spec-support"}
 ;;                speclj/speclj {:mvn/version "3.13.0"}
-;;                io.github.slagyr/gherclj {:git/tag "v1.7.1" :git/sha "7a99c46"}
+;;                io.github.slagyr/gherclj {:git/tag "v1.5.1" :git/sha "b7e4124"}
 ;;                babashka/process {:mvn/version "0.5.22"}
 ;;                ;; plus the module's own runtime deps}
 ;;        :tasks {spec     {:requires ([bb.test-tasks :as tests])
@@ -39,4 +39,4 @@
 {:paths ["src"]
  :deps  {speclj/speclj                       {:mvn/version "3.13.0"}
          babashka/process                    {:mvn/version "0.5.22"}
-         io.github.slagyr/gherclj            {:git/tag "v1.7.1" :git/sha "7a99c46"}}}
+         io.github.slagyr/gherclj            {:git/tag "v1.5.1" :git/sha "b7e4124"}}}
